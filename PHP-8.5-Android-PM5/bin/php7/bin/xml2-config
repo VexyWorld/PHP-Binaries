@@ -1,6 +1,6 @@
 #! /bin/sh
 
-prefix=/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7
+prefix=/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7
 exec_prefix=${prefix}
 includedir=${prefix}/include
 libdir=${exec_prefix}/lib
@@ -84,9 +84,9 @@ while test $# -gt 0; do
     --libs)
         if [ "$2" = "--dynamic" ]; then
             shift
-            libs="-lxml2    -L/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7/lib -lz -lm"
+            libs="-lxml2    -L/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7/lib -lz -lm"
         else
-            libs="-lxml2    -L/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7/lib -lz -lm "
+            libs="-lxml2    -L/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7/lib -lz -lm "
         fi
 
         if [ "${exec_prefix}/lib" != "/usr/lib" -a "${exec_prefix}/lib" != "/usr/lib64" ]; then

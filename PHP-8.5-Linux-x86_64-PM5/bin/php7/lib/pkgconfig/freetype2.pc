@@ -1,0 +1,14 @@
+prefix=/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7
+exec_prefix=/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7
+libdir=/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7/lib
+includedir=/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7/include
+
+Name: FreeType 2
+URL: https://freetype.org
+Description: A free, high-quality, and portable font engine.
+Version: 26.2.20
+Requires: 
+Requires.private: zlib, libpng
+Libs: -L/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7/lib -lfreetype
+Libs.private: 
+Cflags: -I${includedir}/freetype2

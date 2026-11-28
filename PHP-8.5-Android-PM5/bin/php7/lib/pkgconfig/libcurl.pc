@@ -22,7 +22,7 @@
 #
 ###########################################################################
 
-prefix=/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7
+prefix=/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib
 includedir=${prefix}/include
@@ -36,6 +36,6 @@ Version: 8.13.0-DEV
 Requires: zlib,openssl
 Requires.private: zlib,openssl
 Libs: -L${libdir} -lcurl -lssl -lcrypto -lssl -lcrypto -lz 
-Libs.private: -L/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7/lib -lssl -lcrypto -lssl -lcrypto -lz
+Libs.private: -L/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7/lib -lssl -lcrypto -lssl -lcrypto -lz
 Cflags: -I${includedir} -DCURL_STATICLIB
 Cflags.private: -DCURL_STATICLIB

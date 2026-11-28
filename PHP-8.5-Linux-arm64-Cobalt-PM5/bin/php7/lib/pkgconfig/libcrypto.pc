@@ -1,5 +1,5 @@
 # 
-prefix=/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7
+prefix=/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib
 includedir=${prefix}/include 

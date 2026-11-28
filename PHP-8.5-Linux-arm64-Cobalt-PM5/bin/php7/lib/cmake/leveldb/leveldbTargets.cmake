@@ -61,7 +61,7 @@ add_library(leveldb::leveldb SHARED IMPORTED)
 set_target_properties(leveldb::leveldb PROPERTIES
   INTERFACE_COMPILE_DEFINITIONS "LEVELDB_SHARED_LIBRARY"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7/lib/libz.so;Threads::Threads"
+  INTERFACE_LINK_LIBRARIES "/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7/lib/libz.so;Threads::Threads"
 )
 
 # Load information for each installed configuration.

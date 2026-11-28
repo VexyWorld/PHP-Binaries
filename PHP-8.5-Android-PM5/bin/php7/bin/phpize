@@ -1,9 +1,9 @@
 #!/bin/sh
 
 # Variable declaration
-prefix='/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7'
-datarootdir='/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7/php'
-exec_prefix="`eval echo /home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7`"
+prefix='/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7'
+datarootdir='/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7/php'
+exec_prefix="`eval echo /home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7`"
 phpdir="`eval echo ${exec_prefix}/lib/php`/build"
 includedir="`eval echo ${prefix}/include`/php"
 builddir="`pwd`"
@@ -155,7 +155,7 @@ phpize_copy_files()
 phpize_replace_prefix()
 {
   $SED \
-  -e "s#/home/runner/work/PHP-Binaries-Infinity-gd/PHP-Binaries-Infinity-gd/bin/php7#$prefix#" \
+  -e "s#/home/runner/work/PHP-Binaries/PHP-Binaries/bin/php7#$prefix#" \
   < "$phpdir/phpize.m4" > configure.ac
 }
 
