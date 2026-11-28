@@ -128,7 +128,7 @@ jobs:
       - name: Setup Zig (for ext-qmath)
         uses: mlugg/setup-zig@v2
         with:
-          version: master
+          version: 0.17.1
 
       - name: Compile PHP
         run: |
