@@ -1558,10 +1558,15 @@ if [ "$DO_STATIC" != "yes" ] && command -v zig >/dev/null 2>&1; then
 	write_install
 	EXT_DIR="$("$INSTALL_DIR/bin/php-config" --extension-dir)"
 	mkdir -p "$EXT_DIR"
-	if [ -f "qmath.so" ]; then
+	if [ -f "modules/qmath.so" ]; then
+		cp "modules/qmath.so" "$EXT_DIR/qmath.so"
+	elif [ -f "qmath.so" ]; then
 		cp "qmath.so" "$EXT_DIR/qmath.so"
 	elif [ -f "zig-out/lib/libqmath.so" ]; then
 		cp "zig-out/lib/libqmath.so" "$EXT_DIR/qmath.so"
+	else
+		write_error "qmath.so not found after zig build"
+		exit 1
 	fi
 	if [ -f "$EXT_DIR/qmath.so" ]; then
 		echo "extension=qmath.so" >> "$INSTALL_DIR/bin/php.ini"
