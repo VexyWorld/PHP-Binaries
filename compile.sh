@@ -1554,7 +1554,7 @@ if [ "$DO_STATIC" != "yes" ] && command -v zig >/dev/null 2>&1; then
 	cd "$local_qmath_dir"
 	git checkout "$EXT_QMATH_VERSION" >> "$DIR/install.log" 2>&1
 	write_compile
-	zig build -Doptimize=ReleaseFast -Dphp-include-dir="$("$INSTALL_DIR/bin/php-config" --include-dir)" >> "$DIR/install.log" 2>&1 || { tail -n 50 "$DIR/install.log"; exit 1; }
+	zig build -Doptimize=ReleaseFast -Dcpu=baseline -Dphp-include-dir="$("$INSTALL_DIR/bin/php-config" --include-dir)" >> "$DIR/install.log" 2>&1 || { tail -n 50 "$DIR/install.log"; exit 1; }
 	write_install
 	EXT_DIR="$("$INSTALL_DIR/bin/php-config" --extension-dir)"
 	mkdir -p "$EXT_DIR"
