@@ -136,10 +136,11 @@ jobs:
           trap "exit 1" ERR
           bash ./compile.sh -t linux64 -j 4 -P ${{ inputs.pm-version-major }} -c ./download_cache -D -z ${{ inputs.php-version-base }}
 
-      - name: Verify FFI
+      - name: Verify FFI & qmath
         run: |
           ./bin/php7/bin/php -v
           ./bin/php7/bin/php -m | grep -i '^FFI$'
+          ./bin/php7/bin/php -m | grep -i '^qmath$'
           ./bin/php7/bin/php -r 'echo FFI::cdef("int abs(int);")->abs(-7), PHP_EOL;' | grep -x 7
 
       - name: Create tarball (verifica symlinks)
@@ -198,16 +199,22 @@ jobs:
           key: compile-sh-cache-linux-arm64-${{ hashFiles('./compile.sh') }}
           restore-keys: compile-sh-cache-linux-arm64-
 
+      - name: Setup Zig (for ext-qmath)
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
       - name: Compile PHP
         run: |
           set -ex
           trap "exit 1" ERR
           bash ./compile.sh -t linux-arm64-cobalt -j 4 -P ${{ inputs.pm-version-major }} -c ./download_cache -D -z ${{ inputs.php-version-base }}
 
-      - name: Verify FFI
+      - name: Verify FFI & qmath
         run: |
           ./bin/php7/bin/php -v
           ./bin/php7/bin/php -m | grep -i '^FFI$'
+          ./bin/php7/bin/php -m | grep -i '^qmath$'
           ./bin/php7/bin/php -r 'echo FFI::cdef("int abs(int);")->abs(-7), PHP_EOL;' | grep -x 7
 
       - name: Create tarball (verifica symlinks)
