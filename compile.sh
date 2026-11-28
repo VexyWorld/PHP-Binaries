@@ -19,6 +19,7 @@ LEVELDB_VERSION="1c7564468b41610da4f498430e795ca4de0931ff" #release not tagged
 LIBXML_VERSION="2.15.1"
 LIBPNG_VERSION="1.6.53"
 LIBJPEG_VERSION="9f"
+FREETYPE_VERSION="2.13.3"
 OPENSSL_VERSION="3.6.5"
 LIBZIP_VERSION="1.12.1"
 SQLITE3_VERSION="3510100" #3.51.1
@@ -38,6 +39,7 @@ EXT_MORTON_VERSION="0.1.2"
 EXT_XXHASH_VERSION="0.2.0"
 EXT_ARRAYDEBUG_VERSION="0.2.1"
 EXT_ENCODING_VERSION="e459faf76b1d75d0d9ae39499a2344bfca45e2a1"
+EXT_QMATH_VERSION="607450f6fc0510af371e82b8cde3859325d2388e"
 
 EXT_IGBINARY_VERSION_PHP85="3.2.17RC1"
 
@@ -1124,6 +1126,41 @@ function build_libdeflate {
 	write_done
 }
 
+function build_freetype {
+	write_library freetype "$FREETYPE_VERSION"
+	local freetype_dir="./freetype-$FREETYPE_VERSION"
+	if cant_use_cache "$freetype_dir"; then
+		rm -rf "$freetype_dir"
+		write_download
+		download_file "https://download.savannah.gnu.org/releases/freetype/freetype-$FREETYPE_VERSION.tar.gz" "freetype" | tar -zx >> "$DIR/install.log" 2>&1
+		cd "$freetype_dir"
+		write_configure
+		if [ "$DO_STATIC" == "yes" ]; then
+			local EXTRA_FLAGS="--enable-shared=no --enable-static=yes"
+		else
+			local EXTRA_FLAGS="--enable-shared=yes --enable-static=no"
+		fi
+		./configure \
+			--prefix="$INSTALL_DIR" \
+			--with-zlib=yes \
+			--with-png=yes \
+			--with-bzip2=no \
+			--with-brotli=no \
+			--with-harfbuzz=no \
+			$EXTRA_FLAGS \
+			$CONFIGURE_FLAGS >> "$DIR/install.log" 2>&1
+		write_compile
+		make -j $THREADS >> "$DIR/install.log" 2>&1 && mark_cache
+	else
+		write_caching
+		cd "$freetype_dir"
+	fi
+	write_install
+	make install >> "$DIR/install.log" 2>&1
+	cd ..
+	write_done
+}
+
 cd "$LIB_BUILD_DIR"
 
 build_zlib
@@ -1135,11 +1172,14 @@ build_leveldb
 if [ "$COMPILE_GD" == "yes" ]; then
 	build_libpng
 	build_libjpeg
+	build_freetype
 	HAS_GD="--enable-gd"
 	HAS_LIBJPEG="--with-jpeg"
+	HAS_FREETYPE="--with-freetype"
 else
 	HAS_GD=""
 	HAS_LIBJPEG=""
+	HAS_FREETYPE=""
 fi
 
 build_libxml2
@@ -1211,6 +1251,8 @@ get_github_extension "xxhash" "$EXT_XXHASH_VERSION" "pmmp" "ext-xxhash"
 get_github_extension "arraydebug" "$EXT_ARRAYDEBUG_VERSION" "pmmp" "ext-arraydebug"
 
 get_github_extension "encoding" "$EXT_ENCODING_VERSION" "m4theuswtfkkj" "ext-encoding"
+
+get_github_extension "qmath" "$EXT_QMATH_VERSION" "Bedrock-Phanatics" "ext-qmath"
 
 cafile=""
 if [[ "$COMPILE_TARGET" == "mac"* ]]; then
@@ -1328,12 +1370,14 @@ RANLIB=$RANLIB CFLAGS="$CFLAGS $FLAGS_LTO" CXXFLAGS="$CXXFLAGS $FLAGS_LTO" LDFLA
 --with-zip \
 --with-libdeflate \
 $HAS_LIBJPEG \
+$HAS_FREETYPE \
 $HAS_GD \
 --with-leveldb="$INSTALL_DIR" \
 --without-readline \
 $HAS_DEBUG \
 --enable-chunkutils2 \
 --enable-morton \
+--enable-qmath \
 --enable-mbstring \
 --disable-mbregex \
 --enable-calendar \
