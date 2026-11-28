@@ -1252,8 +1252,6 @@ get_github_extension "arraydebug" "$EXT_ARRAYDEBUG_VERSION" "pmmp" "ext-arraydeb
 
 get_github_extension "encoding" "$EXT_ENCODING_VERSION" "m4theuswtfkkj" "ext-encoding"
 
-get_github_extension "qmath" "$EXT_QMATH_VERSION" "Bedrock-Phanatics" "ext-qmath"
-
 cafile=""
 if [[ "$COMPILE_TARGET" == "mac"* ]]; then
 	cafile="/etc/ssl/cert.pem"
@@ -1377,7 +1375,6 @@ $HAS_GD \
 $HAS_DEBUG \
 --enable-chunkutils2 \
 --enable-morton \
---enable-qmath \
 --enable-mbstring \
 --disable-mbregex \
 --enable-calendar \
@@ -1546,6 +1543,30 @@ if [[ "$HAVE_XDEBUG" == "yes" ]]; then
 	echo "xdebug.trace_output_name=trace.%s.%p.%r" >> "$INSTALL_DIR/bin/php.ini" 2>&1
 	write_done
 	write_out INFO "Xdebug is included, but disabled by default. To enable it, change 'xdebug.mode' in your php.ini file."
+fi
+
+if [ "$DO_STATIC" != "yes" ] && command -v zig >/dev/null 2>&1; then
+	write_library "qmath" "$EXT_QMATH_VERSION"
+	local_qmath_dir="$BUILD_DIR/ext-qmath"
+	rm -rf "$local_qmath_dir"
+	write_download
+	git clone https://github.com/Bedrock-Phanatics/ext-qmath.git "$local_qmath_dir" >> "$DIR/install.log" 2>&1
+	cd "$local_qmath_dir"
+	git checkout "$EXT_QMATH_VERSION" >> "$DIR/install.log" 2>&1
+	write_compile
+	zig build -Doptimize=ReleaseFast -Dphp-include-dir="$INSTALL_DIR/include/php" >> "$DIR/install.log" 2>&1
+	write_install
+	EXT_DIR="$("$INSTALL_DIR/bin/php-config" --extension-dir)"
+	mkdir -p "$EXT_DIR"
+	if [ -f "qmath.so" ]; then
+		cp "qmath.so" "$EXT_DIR/qmath.so"
+	elif [ -f "zig-out/lib/libqmath.so" ]; then
+		cp "zig-out/lib/libqmath.so" "$EXT_DIR/qmath.so"
+	fi
+	if [ -f "$EXT_DIR/qmath.so" ]; then
+		echo "extension=qmath.so" >> "$INSTALL_DIR/bin/php.ini"
+	fi
+	write_done
 fi
 
 
